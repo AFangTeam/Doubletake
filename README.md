@@ -4,11 +4,21 @@ Compare two cameras, one subject, side by side — and export the result straigh
 
 English · [简体中文](README.zh-CN.md)
 
-You went out with two bodies, or two lenses, and shot the same thing with both. Now you have to *show* someone the difference. That means finding the two frames that actually correspond, lining them up, zooming into the same corner of each, and getting it out as an image your editor can use.
+**Photos only · macOS 26 or later · Build from source with Xcode.** The app uses a Chinese interface. [Build instructions](#build)
 
-Doubletake is built for that loop.
+| Inside Doubletake | Exported JPEG |
+| --- | --- |
+| [![Doubletake’s A/B view at 160%, with the two photographic views of Yosemite Falls side by side and the zoom controls below.](examples/yosemite/workspace.jpg)](examples/yosemite/workspace.jpg) | [![Exported side-by-side detail of the riders below Yosemite Falls.](examples/yosemite/comparison-preview.jpg)](examples/yosemite/comparison.jpg) |
 
-<!-- Screenshots to come. -->
+Both panes show the riders below Yosemite Falls at 160% zoom with the same pan. The left image was rendered from Doubletake’s A/B view with the sample photos loaded. Select the export on the right to open the full 7680 × 3893 JPEG from that view.
+
+### Try the same pair
+
+1. [Build and launch the app](#build). In a new document, choose the included [left](examples/yosemite/left) folder for track A and [right](examples/yosemite/right) for track B.
+2. Click the photo on A, then ⌘-click the photo on B. Press **Space** to compare them. Use **+** to zoom and drag either pane to pan both.
+3. Press **⌘S** in the comparison window, enter a name, and choose a destination. Open `comparison.jpg` in the new folder to see the view you saved.
+
+The samples are cropped from the left and right exposures of Carleton Watkins’s *Yosemite Falls* stereograph (1871–1878). The scan has no camera EXIF, so the app shows file creation times for these two JPEGs. The Library of Congress lists no known restrictions on publication. [Source photograph and rights record](https://www.loc.gov/pictures/item/2006676207/)
 
 ## How it works
 
@@ -29,7 +39,7 @@ Doubletake is built for that loop.
 | the two originals | Untouched, for the record |
 | `comparison-info.json` | View parameters and EXIF summaries, so the frame can be reproduced later |
 
-Exports target **4K video inserts**: roughly 8K on the long edge, JPEG at quality 0.92. (PNG at that resolution balloons to ~100 MB on photographic content for no visible gain.)
+Split-view JPEGs have a 7680-pixel long edge. Curtain-view JPEGs have a 4096-pixel long edge. The other dimension follows the shape of the comparison area.
 
 ## Also does
 
@@ -48,7 +58,7 @@ A RAW and a JPG sharing a basename count as **one photo**, not two.
 
 **Photos only.** Video files found while scanning are skipped and reported as a count — video support is deliberately out of scope for now.
 
-This is a tool its author uses, not a shipped product. There's no signed build and no release yet, so you build it from source — distributing a runnable binary needs a paid Apple Developer account for signing and notarization, which isn't in place yet.
+The author uses Doubletake for photo comparisons. Build it from source to run it on your Mac. There is currently no signed binary release.
 
 The source folder and the bundle identifier still say `Timeline`, the project's original name. That's deliberate: the document type `com.ericfang.timeline.compare` is baked into every `.timelinecompare` file already saved, and renaming it would orphan them.
 
